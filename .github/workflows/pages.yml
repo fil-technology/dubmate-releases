@@ -32,6 +32,10 @@ jobs:
       - name: Configure Pages
         # NOTE: pin to a full commit SHA before production.
         uses: actions/configure-pages@v5
+        with:
+          # Create/enable the Pages site (build type: GitHub Actions) if it
+          # doesn't exist yet, so the first deploy succeeds.
+          enablement: true
 
       - name: Upload artifact (repository root)
         # NOTE: pin to a full commit SHA before production.
