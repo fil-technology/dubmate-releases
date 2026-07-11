@@ -1,0 +1,47 @@
+name: Deploy to GitHub Pages
+
+# Publishes the repository root (appcast.xml, appcast-beta.xml, and
+# release-notes/) to GitHub Pages on every push to main.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; don't cancel in-progress production deploys.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        # NOTE: pin to a full commit SHA before production, e.g. actions/checkout@<sha>
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        # NOTE: pin to a full commit SHA before production.
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact (repository root)
+        # NOTE: pin to a full commit SHA before production.
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Publish the repo root so appcast.xml, appcast-beta.xml and
+          # release-notes/ are served at the site root.
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        # NOTE: pin to a full commit SHA before production.
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PLACEHOLDER BETA APPCAST — NOT A VALID PRODUCTION FEED YET.
+
+  This file is a placeholder Sparkle 2 BETA appcast for DubMate. It contains
+  NO published releases and MUST NOT be treated as a live update feed.
+
+  - The update domain https://updates.dubmate.app/ is a PLACEHOLDER and is
+    NOT yet operational.
+  - There are ZERO <item> entries below.
+  - No signatures (sparkle:edSignature) in this repository are real.
+
+  Do not point a production Sparkle updater at this file.
+  ============================================================================
+-->
+<rss version="2.0"
+     xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>DubMate (Beta)</title>
+    <link>https://updates.dubmate.app/appcast-beta.xml</link>
+    <description>Official BETA update feed for DubMate (PLACEHOLDER — not yet live).</description>
+    <language>en</language>
+
+    <!-- No beta releases have been published yet. No <item> entries. -->
+
+  </channel>
+</rss>
